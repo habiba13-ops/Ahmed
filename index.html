@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>هدية عيد ميلاد</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #120c1d;
+      color: #fff;
+      display: flex;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 520px;
+      background: #1f1630;
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 20px 50px rgba(0,0,0,.45);
+      text-align: center;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px 14px;
+      margin-top: 10px;
+      border-radius: 12px;
+      border: 0;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+    input {
+      background: #2f2347;
+      color: #fff;
+      text-align: center;
+    }
+    button {
+      background: #ff4d8d;
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .15s ease, opacity .15s ease;
+    }
+    button:hover { opacity: .94; transform: translateY(-1px); }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .option-btn {
+      background: #2f2347;
+      color: #fff;
+      font-weight: 600;
+      margin-top: 0;
+      border: 1px solid rgba(255,255,255,.08);
+    }
+    .option-btn:hover {
+      background: #3d2d5c;
+    }
+    .error {
+      color: #ff85a1;
+      margin-top: 12px;
+      min-height: 24px;
+      font-weight: 700;
+    }
+    .gift { display: none; text-align: right; }
+    .gift h1 { text-align: center; margin-top: 0; }
+    .msg-block {
+      white-space: pre-line;
+      line-height: 1.85;
+      font-size: 15.5px;
+      background: rgba(255,255,255,.04);
+      padding: 16px;
+      border-radius: 16px;
+      margin: 14px 0;
+    }
+    .en-wish {
+      direction: ltr;
+      text-align: center;
+      font-weight: 800;
+      line-height: 1.7;
+      background: rgba(255, 77, 141, .12);
+      border: 1px solid rgba(255, 77, 141, .35);
+      padding: 14px;
+      border-radius: 16px;
+      margin: 16px 0;
+      font-size: 15px;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 16px 0;
+    }
+    .gallery img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <!-- شاشة الباسورد -->
+    <div id="lock-screen">
+      <h2>عشان تفتح الهدية 🔐</h2>
+      <p>اكتب الباسورد السري</p>
+      <input id="password-input" type="password" placeholder="اكتب الباسورد هنا..." autocomplete="off" />
+      <button onclick="checkPassword()">دخول</button>
+      <div id="lock-error" class="error"></div>
+    </div>
+
+    <!-- شاشة الأسئلة -->
+    <div id="quiz" style="display: none;">
+      <h2 id="step-title">السؤال 1</h2>
+      <p id="question-text"></p>
+      <div id="mcq-container" class="options" style="display: none;"></div>
+      <div id="text-container" style="display: none;">
+        <input id="answer" type="text" placeholder="اكتب الإجابة هنا..." autocomplete="off" />
+        <button onclick="checkTextAnswer()">تأكيد</button>
+      </div>
+      <div id="error" class="error"></div>
+    </div>
+
+    <!-- شاشة الهدية -->
+    <div id="gift" class="gift">
+      <h1>كل سنة وأنت طيب 🎉</h1>
+      <audio id="song" controls loop src="song.mp3" style="width:100%; margin:12px 0;"></audio>
+
+      <div class="msg-block">«أَنا لَستُ جَيِّدَةً فِي تَرتِيبِ الكَلامِ الكَبِير، وَلٰكِنَّنِي أَعرِفُ أَنَّكَ أَكثَرُ شَخصٍ جَعَلَ الأَيّامَ تَمرُّ بِخِفَّةٍ دُونَ أَن أَشعُرَ بِثِقلِها. فِي كُلِّ مَرَّةٍ أَحتَاجُ فِيهَا أَن أَتنَفَّسَ بِلا خَوف، كُنتَ أَنتَ أَوَّلَ مَن يَخطُرُ فِي بَالِي، حَتَّى فِي صَمتِنا الَّذِي لَم يَحتَجْ يَومًا إِلَى تَبرِير. لَيسَ فِي قَلبِي تَكَلُّفٌ لأَقُولَ لَكَ إِنَّكَ مُهِمّ؛ الحَقِيقَةُ أَبسَطُ مِن ذٰلِكَ بِكَثِير: أَنا أُحِبُّكَ بِطَرِيقَةٍ تَجعَلُ كُلَّ مَا يَأتِي بَعدَكَ أَقَلَّ مَعنًى.»
+
+١٩ سنة عدّوا، وأنا بجد مش مصدقة أنا قد إيه فخورة بيك وبكل حاجة وصلتلها وبكل محاولة عملتها حتى لو كانت تقيلة عليك. عارفة إن الطريق مش دايمًا سهل، وإن في أيام بتيجي تخليك تشك في نفسك أو تحس إنك لوحدك، بس عايزاك تفتكر دايمًا إن أنا هنا، شايفاك، ومصدقاك، وبحبك بكل حاجه فيك يا ماي فيفوريت دكتور 🙈🫶🏼.
+نفسي أفضل جنبك طول العمر، في الأيام الحلوة اللي نضحك فيها من قلبنا، وفي الأيام الصعبة اللي بنسند فيها بعض عشان احنا مالناش إلا بعض ❣️
+مهما الدنيا لفت بينا ومهما قابلنا مشاكل ، إحنا هنعدي كل ده سوا، خطوة بخطوة، لحد ما يجي اليوم اللي نبقى فيه لبعض بجد ومن غير أي حاجة تفرقنا.
+ربنا يخليك ليا يا نور عيني ، ويحققلك كل اللي بتتمناه وأكتر. بحبك🫂💓</div>
+
+      <div class="en-wish">
+        ✧ 𝐇𝐚𝐩𝐩𝐲 𝐛𝐢𝐫𝐭𝐡𝐝𝐚𝐲 𝐭𝐨 𝐭𝐡𝐞 𝐦𝐨𝐬𝐭 𝐚𝐦𝐚𝐳𝐢𝐧𝐠 𝐦𝐚𝐧 𝐥𝐢𝐠𝐡𝐭𝐢𝐧𝐠 𝐮𝐩 𝐦𝐲 𝐥𝐢𝐟𝐞, 𝐒𝐮𝐩𝐞𝐫 𝐀𝐡𝐦𝐞𝐝 — 𝐦𝐚𝐲 𝐰𝐞 𝐚𝐥𝐰𝐚𝐲𝐬 𝐬𝐭𝐚𝐧𝐝 𝐛𝐲 𝐞𝐚𝐜𝐡 𝐨𝐭𝐡𝐞𝐫, 𝐬𝐮𝐩𝐩𝐨𝐫𝐭𝐢𝐧𝐠 𝐞𝐯𝐞𝐫𝐲 𝐬𝐭𝐞𝐩 𝐚𝐧𝐝 𝐜𝐡𝐚𝐬𝐢𝐧𝐠 𝐨𝐮𝐫 𝐝𝐫𝐞𝐚𝐦𝐬 𝐭𝐨𝐠𝐞𝐭𝐡𝐞𝐫.<br />
+        • 𝐇𝐞𝐫𝐞’𝐬 𝐭𝐨 𝐠𝐫𝐨𝐰𝐢𝐧𝐠 𝐨𝐥𝐝𝐞𝐫 𝐬𝐢𝐝𝐞 𝐛𝐲 𝐬𝐢𝐝𝐞 𝐭𝐡𝐫𝐨𝐮𝐠𝐡 𝐞𝐯𝐞𝐫𝐲 𝐥𝐢𝐟𝐞𝐭𝐢𝐦𝐞, 𝐡𝐨𝐥𝐝𝐢𝐧𝐠 𝐨𝐧 𝐮𝐧𝐭𝐢𝐥 𝐭𝐡𝐞 𝐯𝐞𝐫𝐲 𝐞𝐧𝐝; 𝐈 𝐥𝐨𝐯𝐞 𝐲𝐨𝐮. ✧
+      </div>
+
+      <div class="gallery">
+        <img src="photo1.jpg" alt="صورة 1" />
+        <img src="photo2.jpg" alt="صورة 2" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SECRET_PASSWORD = "13/5/2008";
+    const WRONG_MSG = "غلط يا جزمه 😡";
+
+    const questions = [
+      {
+        type: "mcq",
+        q: "اي اكتر حاجه بتحبها في الكون ؟",
+        options: ["مكرونه بشاميل", "السوشي", "حبيبه 🌚❣️"],
+        answer: "حبيبه 🌚❣️"
+      },
+      {
+        type: "text",
+        q: "اي اكتر تاريخ مميز بيننا ؟",
+        answer: "9/12/2022"
+      },
+      {
+        type: "mcq",
+        q: "لو خدت عربيتك في يوم وخبطها ؟",
+        options: [
+          "هتقولي فداكي الف عربيه",
+          "هتقولي كده كده الستات وش فقر",
+          "هتنكد وتقولي مش هديهالك تاني"
+        ],
+        answer: "هتقولي فداكي الف عربيه"
+      }
+    ];
+
+    let idx = 0;
+
+    function normalize(str) {
+      return str.trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    function checkPassword() {
+      const val = normalize(document.getElementById("password-input").value);
+      const lockErr = document.getElementById("lock-error");
+      if (val === normalize(SECRET_PASSWORD)) {
+        lockErr.textContent = "";
+        document.getElementById("lock-screen").style.display = "none";
+        document.getElementById("quiz").style.display = "block";
+        renderQuestion();
+      } else {
+        lockErr.textContent = WRONG_MSG;
+      }
+    }
+
+    function renderQuestion() {
+      const current = questions[idx];
+      document.getElementById("step-title").textContent = `السؤال ${idx + 1}`;
+      document.getElementById("question-text").textContent = current.q;
+      document.getElementById("error").textContent = "";
+
+      const mcqBox = document.getElementById("mcq-container");
+      const textBox = document.getElementById("text-container");
+
+      if (current.type === "mcq") {
+        textBox.style.display = "none";
+        mcqBox.style.display = "flex";
+        mcqBox.innerHTML = "";
+        current.options.forEach((opt) => {
+          const btn = document.createElement("button");
+          btn.className = "option-btn";
+          btn.textContent = opt;
+          btn.onclick = () => checkMcqAnswer(opt);
+          mcqBox.appendChild(btn);
+        });
+      } else {
+        mcqBox.style.display = "none";
+        textBox.style.display = "block";
+        document.getElementById("answer").value = "";
+      }
+    }
+
+    function checkMcqAnswer(selected) {
+      if (selected === questions[idx].answer) {
+        nextStep();
+      } else {
+        document.getElementById("error").textContent = WRONG_MSG;
+      }
+    }
+
+    function checkTextAnswer() {
+      const val = normalize(document.getElementById("answer").value);
+      if (val === normalize(questions[idx].answer)) {
+        nextStep();
+      } else {
+        document.getElementById("error").textContent = WRONG_MSG;
+      }
+    }
+
+    function nextStep() {
+      document.getElementById("error").textContent = "";
+      idx++;
+      if (idx < questions.length) {
+        renderQuestion();
+      } else {
+        document.getElementById("quiz").style.display = "none";
+        document.getElementById("gift").style.display = "block";
+        document.getElementById("song").play().catch(() => {});
+      }
+    }
+
+    document.getElementById("password-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") checkPassword();
+    });
+    document.getElementById("answer").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") checkTextAnswer();
+    });
+  </script>
+</body>
+</html>
